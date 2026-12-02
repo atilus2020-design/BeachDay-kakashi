@@ -12,6 +12,7 @@ These docs give context to the expert agents who will build the app. Each file c
 | 4 | [04-agent-console.md](04-agent-console.md) | The Agent Console: listing agents, chat through a function, propose → approve → commit → redeploy, the security model, and long jobs within Netlify's time limits. Its password gate (§4.5.2) is superseded by D-006 |
 | 5 | [05-testing-accessibility.md](05-testing-accessibility.md) | Test strategy (unit, contract, function, end-to-end, PWA) and accessibility requirements (WCAG 2.2 AA) |
 | — | [decisions.md](decisions.md) | **Decision records** D-001 to D-008: PWA on Netlify, no rip proxy, Approve → `main`, Free plan, fine-grained token, Supabase Auth, roles in `profiles` with RLS, URL + publishable key only with token and role checked in every Function |
+| — | [deploy-checklist.md](deploy-checklist.md) | **Deploy checklist:** what is done (Supabase migrations applied, advisor clean) and the owner's remaining Netlify, Supabase and Google steps |
 | — | [build-plan.md](build-plan.md) | **The build plan:** waves of parallel experts, handoff inputs and outputs, peer reviewers, the endpoint contracts and JSON shapes, the final file tree, local testing with mock upstreams, and risks |
 | — | [security.md](security.md) | Security model and threat model for Supabase Auth, roles, secrets, the allow-list and Approve (owned by security-engineer) |
 | — | [expert-roster.md](expert-roster.md) | The agent team: roles, skills, which agents share each skill, and the ownership map |

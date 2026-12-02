@@ -92,6 +92,8 @@ The same browser run is available as `npm run test:e2e`. Test reports are writte
 
 ## Deploy to Netlify
 
+> **Short version with this project's real Supabase values:** [docs/deploy-checklist.md](docs/deploy-checklist.md).
+
 You need a GitHub account, a Netlify account and a Supabase account. The Free plans of all three are enough ([D-004](docs/decisions.md)).
 
 1. Finish the Supabase steps in [Supabase setup](#supabase-setup) first, or at least create the project, so you have its URL and publishable key.

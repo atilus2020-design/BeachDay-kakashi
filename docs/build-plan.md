@@ -2,7 +2,7 @@
 
 Owner: software-architect (Ines) · Reviewer: orchestrator · Date: 2026-11-26 · Updated: 2026-11-26 (Wave 3 drift check)
 
-**Status:** Wave 0 ✅ done · Wave 1 ✅ done · Wave 2 ✅ done · Wave 3 🔄 in progress (QA run, security review, README, this drift check; fix wave follows) · Wave 4 ⏳ not started. §3, §5 and §6 now describe the code **as built**; deliberate differences from the first contract are listed in §10.
+**Status:** Wave 0 ✅ done · Wave 1 ✅ done · Wave 2 ✅ done · Wave 3 ✅ done (all reviews passed; 173 unit/function + 182 Playwright tests green) · Wave 4 🔄 in progress: Supabase migrations applied and Security Advisor clean on 2026-12-02; the owner's remaining steps are in `docs/deploy-checklist.md`. §3, §5 and §6 now describe the code **as built**; deliberate differences from the first contract are listed in §10.
 
 This plan covers how the expert team builds the whole app, in waves. Each expert runs in parallel with the others in its wave. A task waits only for a **true dependency**, marked **⛓ needs**. Everything else starts as soon as its wave starts. The contracts in §3 are fixed **before** Wave 1, so the front end, the Functions and the tests can be written at the same time.
 
@@ -239,7 +239,7 @@ No Wave 1 task waits for another. The Functions code against `_lib/auth.ts` by i
 | pwa-mobile-engineer | Register the SW from page entries; wire the precache list to the Vite build output; place the install prompt | ⛓ page entries from frontend (this wave, small hand-off at the end) | `src/pwa/*`, `public/sw.js`, `scripts/inject-sw.mjs` | qa-engineer |
 | qa-engineer | Playwright e2e specs (§7) against the mock server | ⛓ UX flows (W1) for selectors and copy | `tests/e2e/**` | frontend-engineer, supabase-auth-engineer |
 
-### Wave 3 — prove it, document it (all ∥) 🔄 in progress (drift check done 2026-11-26; see §10)
+### Wave 3 — prove it, document it (all ∥) ✅ done
 
 | Expert | Task | ⛓ needs | Outputs | Peer reviewer(s) |
 |---|---|---|---|---|

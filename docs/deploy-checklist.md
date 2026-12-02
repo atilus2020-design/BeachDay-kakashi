@@ -8,6 +8,14 @@ Status on 2026-12-02. The code is on `main` and every test passes: 173 unit and 
   - migration `profiles` applied: RLS on, one read-own-row policy, signed-in users get SELECT only, signup trigger;
   - migration `revoke_rls_auto_enable_execute` applied.
 - [x] **Supabase Security Advisor:** no findings after the migrations.
+- [x] **Live checks against the project (2026-12-02):**
+  - Auth settings: email sign-in on, Confirm email on (`mailer_autoconfirm: false`), Google **not yet enabled**.
+  - Row-level security: with only the publishable key, reading `profiles`, inserting a `super_admin` row and calling `rpc/rls_auto_enable` all return `permission denied`.
+  - The real `requireRole` guard against the project: no token, a garbage token and a forged JWT each give 401 "Sign in required"; a POST without the CSRF header gives 403.
+  - Production build with the real values: the CSP pin writes `connect-src 'self' https://kfwoslxqxftekoqhmoit.supabase.co`, and the secret scan passes.
+  - The real login page in Chromium (iPhone 13 profile) against the project:
+    - a wrong password calls `POST /auth/v1/token`, gets a 400 and shows "Email or password is incorrect.";
+    - signed out, `/agents/` redirects to `/login/?next=%2Fagents%2F`.
 
 ## Values for Netlify
 
@@ -53,6 +61,6 @@ Leave `OPEN_METEO_BASE`, `OPEN_METEO_MARINE_BASE`, `ANTHROPIC_BASE_URL` and `GIT
 
 ## Not verified from the build sandbox
 
-- **Live sign-in and Google round trip:** the sandbox blocks the Supabase host, so the guard was tested only against mocks.
+- **A successful sign-in, password reset and the Google round trip:** these need a real confirmed account and Google set up, so test them during smoke test step 7.
 - **External links:** the sandbox proxy blocked most documentation hosts.
 - **`netlify dev`:** it needs internet access to download its Edge Functions runtime. On a normal machine, follow the README.
